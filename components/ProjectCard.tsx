@@ -38,14 +38,14 @@ export default function ProjectCard({
             background: `linear-gradient(135deg, ${p.from}, ${p.to})`,
           }}
         >
-          <Image
-            src={p.image}
-            alt={`${p.name} project preview`}
-            fill
-            priority={index < 2}
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
-          />
+          {p.image && (
+  <Image
+    src={p.image}
+    alt={`${p.name} project preview`}
+    fill
+    priority={index < 2}
+  />
+)}
 
           {/* Project Link Icon */}
           <span className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-cream-50 transition group-hover:bg-ink-900 group-hover:text-cream-50">
