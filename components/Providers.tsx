@@ -1,0 +1,12 @@
+"use client";
+import { MotionConfig, motion, useScroll, useSpring } from "framer-motion";
+export default function Providers({ children }: { children: React.ReactNode }) {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+  return (
+    <MotionConfig reducedMotion="user">
+      <motion.div style={{ scaleX }} className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-apricot-500" aria-hidden />
+      {children}
+    </MotionConfig>
+  );
+}
